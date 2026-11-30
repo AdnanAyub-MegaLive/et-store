@@ -23,7 +23,7 @@ export function SiteFooter() {
             {c.title === "Support" && (
               <>
                 <a href={`mailto:${SITE.supportEmail}`} className="w-fit break-all text-sm text-muted transition hover:text-brand">{SITE.supportEmail}</a>
-                <a href={SITE.phoneHref} className="w-fit text-sm text-muted transition hover:text-brand">{SITE.phone}</a>
+                <a href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer" className="w-fit text-sm text-muted transition hover:text-brand">WhatsApp {SITE.phone}</a>
               </>
             )}
           </div>
