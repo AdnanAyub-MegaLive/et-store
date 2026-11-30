@@ -49,7 +49,7 @@ export const CONTACT_DEFAULTS: ContactContent = {
     successText: "Thanks! Your message is on its way. We usually reply within 1 business day.",
   },
   cards: [
-    { icon: "mail", title: "Email us", text: "", linkLabel: "adnanAYUB@Entertainmenttechnologies.com", linkHref: "mailto:adnanAYUB@Entertainmenttechnologies.com" },
+    { icon: "mail", title: "Email us", text: "", linkLabel: "adnan.ayub@entertainmenttechnologies.com", linkHref: "mailto:adnan.ayub@entertainmenttechnologies.com" },
     { icon: "phone", title: "Chat on WhatsApp", text: "", linkLabel: "+92 315 0089437", linkHref: "https://wa.me/923150089437?text=Hi%20ET-Store%2C%20I%20have%20a%20question%20about" },
     { icon: "clock", title: "Response time", text: "We reply within 1 business day.", linkLabel: "", linkHref: "" },
     { icon: "help", title: "Quick answers", text: "Most questions are answered in our", linkLabel: "Help Center", linkHref: "/help" },
