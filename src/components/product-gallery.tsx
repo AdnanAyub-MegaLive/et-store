@@ -1,5 +1,6 @@
 "use client";
 
+import { Watermark } from "@/components/watermark";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -58,6 +59,7 @@ export function ProductGallery({ name, images }: { name: string; images: string[
             </div>
           ))}
         </div>
+        <Watermark />
 
         <span className="absolute left-3 top-3 rounded-lg bg-panel/90 px-3 py-1 text-xs font-medium">Preview</span>
 

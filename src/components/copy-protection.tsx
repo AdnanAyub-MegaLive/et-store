@@ -26,11 +26,49 @@ export function CopyProtection() {
     const events = ["contextmenu", "copy", "cut", "dragstart", "selectstart"] as const;
     events.forEach((n) => document.addEventListener(n, block));
     document.addEventListener("keydown", keys);
-    document.documentElement.classList.add("no-copy");
+    const root = document.documentElement;
+    root.classList.add("no-copy");
+
+    // Screenshot / screen-capture deterrent: hide product media while the page isn't in focus
+    // (Snipping Tool, Win+Shift+S, Cmd+Shift+4 and recorders take focus) and after Print Screen.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const hide = (ms?: number) => {
+      root.classList.add("media-hidden");
+      clearTimeout(timer);
+      if (ms) timer = setTimeout(() => root.classList.remove("media-hidden"), ms);
+    };
+    const show = () => {
+      clearTimeout(timer);
+      root.classList.remove("media-hidden");
+    };
+    const onKeyUp = (e: KeyboardEvent) => {
+      if (e.key === "PrintScreen") {
+        hide(1500);
+        navigator.clipboard?.writeText("").catch(() => {});
+      }
+    };
+    const onKeyDownCapture = (e: KeyboardEvent) => {
+      // Win+Shift+S / Cmd+Shift+3/4/5 start a capture.
+      if (e.shiftKey && (e.metaKey || e.key === "Meta") && ["s", "3", "4", "5"].includes(e.key.toLowerCase())) hide(1500);
+      if (e.key === "PrintScreen") hide(1500);
+    };
+    const onVisibility = () => (document.hidden ? hide() : show());
+    window.addEventListener("focus", show);
+    document.addEventListener("visibilitychange", onVisibility);
+    document.addEventListener("keyup", onKeyUp);
+    document.addEventListener("keydown", onKeyDownCapture, true);
+    const onBlur = () => hide();
+    window.addEventListener("blur", onBlur);
     return () => {
       events.forEach((n) => document.removeEventListener(n, block));
       document.removeEventListener("keydown", keys);
-      document.documentElement.classList.remove("no-copy");
+      window.removeEventListener("blur", onBlur);
+      window.removeEventListener("focus", show);
+      document.removeEventListener("visibilitychange", onVisibility);
+      document.removeEventListener("keyup", onKeyUp);
+      document.removeEventListener("keydown", onKeyDownCapture, true);
+      clearTimeout(timer);
+      root.classList.remove("no-copy", "media-hidden");
     };
   }, []);
   return null;

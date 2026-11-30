@@ -206,3 +206,10 @@ html.no-copy video {
 @media print {
   html.no-copy body { display: none; }
 }
+
+/* Screen-capture deterrent: product media is blurred while the page is out of focus. */
+html.media-hidden main img,
+html.media-hidden main video {
+  filter: blur(28px) brightness(0.7);
+  transition: filter 0.05s;
+}
