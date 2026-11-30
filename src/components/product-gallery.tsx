@@ -90,6 +90,7 @@ export function ProductGallery({ name, images }: { name: string; images: string[
               className={`relative aspect-square w-20 shrink-0 overflow-hidden rounded-xl border-2 transition hover:-translate-y-0.5 hover:border-brand sm:w-24 ${i === active ? "border-brand" : "border-line opacity-75 hover:opacity-100"}`}
             >
               <Image src={src} alt="" fill sizes="96px" className="object-contain" />
+              <Watermark size="xs" />
             </button>
           ))}
         </div>

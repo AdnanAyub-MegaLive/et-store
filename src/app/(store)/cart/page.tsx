@@ -1,5 +1,6 @@
 "use client";
 
+import { Watermark } from "@/components/watermark";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
@@ -42,6 +43,7 @@ export default function CartPage() {
               >
                 <div className="relative size-[74px] shrink-0 overflow-hidden rounded-xl">
                   <Image src={r.image} alt={r.name} fill sizes="74px" className="object-contain" />
+                  <Watermark size="xs" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <Link href={`/products/${r.slug}`} className="font-medium">{r.name}</Link>
