@@ -1,5 +1,6 @@
 "use server";
 
+import { sendMail } from "@/lib/mail";
 import { z } from "zod";
 import bcrypt from "bcryptjs";
 import { createHash, randomBytes } from "crypto";
@@ -95,7 +96,12 @@ export async function requestPasswordReset(_: FormState, form: FormData): Promis
       createdAt: new Date(),
     });
     const link = `${process.env.APP_URL ?? "http://localhost:3000"}/reset-password?token=${token}`;
-    // TODO: send `link` with your email provider (Resend, SES, ...). Logged only in development.
+    await sendMail({ to: parsed.data, subject: "Reset your ET-Store password", text: `Someone asked to reset the password for your ET-Store account.
+
+Open this link within 30 minutes to choose a new password:
+${link}
+
+If this wasn't you, you can ignore this email.` });
     if (process.env.NODE_ENV !== "production") console.info("[password reset]", link);
   }
   // Same response either way so emails can't be enumerated.

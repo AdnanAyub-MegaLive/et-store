@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { cols } from "@/lib/db";
+import { notifyAdmin } from "@/lib/mail";
 import { stripe } from "@/lib/stripe";
 import { revalidatePath } from "next/cache";
 
@@ -32,10 +33,24 @@ export async function POST(req: Request) {
         if (order && s.amount_total !== order.total) console.error("[stripe] amount mismatch", order.id, s.amount_total, order.total);
         break;
       }
-      await orders.updateOne(
+      const r = await orders.updateOne(
         { _id: order.id, status: { $ne: "PAID" } },
         { $set: { status: "PAID", paidAt: new Date(), stripePaymentIntentId: (typeof s.payment_intent === "string" ? s.payment_intent : s.payment_intent?.id) ?? null } },
       );
+      if (r.modifiedCount) {
+        const lines = order.items.length;
+        await notifyAdmin(
+          `New paid order #${order.number}`,
+          `Order #${order.number} was paid.
+
+Customer: ${order.firstName} ${order.lastName} <${order.email}>
+Items: ${lines}
+Total: ${(order.total / 100).toFixed(2)}
+
+Open the admin panel to see it.`,
+          order.email,
+        );
+      }
       break;
     }
     case "checkout.session.expired":

@@ -9,6 +9,7 @@ import { verifyTurnstile } from "@/lib/turnstile";
 import { getContactContent } from "@/lib/home-content";
 import { TAX_RATE } from "@/lib/format";
 import { stripe } from "@/lib/stripe";
+import { notifyAdmin } from "@/lib/mail";
 import type { FormState } from "./auth";
 
 export async function subscribe(_: FormState, form: FormData): Promise<FormState> {
@@ -19,6 +20,7 @@ export async function subscribe(_: FormState, form: FormData): Promise<FormState
   await newsletter.updateOne({ email: parsed.data }, { $setOnInsert: { _id: newId(), email: parsed.data, createdAt: new Date() } }, { upsert: true }).catch((e) => {
     if (!isDuplicateKey(e)) throw e;
   });
+  await notifyAdmin("New newsletter subscriber", `${parsed.data} subscribed to the newsletter.`);
   return { ok: "You're subscribed!" };
 }
 
@@ -36,6 +38,13 @@ export async function sendContactMessage(_: FormState, form: FormData): Promise<
   if (!content.form.topics.includes(parsed.data.topic)) return { error: "Please choose a topic from the list." };
   if (!(await verifyTurnstile(form.get("cf-turnstile-response")))) return { error: "Please confirm you are not a robot." };
   await (await cols()).contactMessages.insertOne({ _id: newId(), ...parsed.data, read: false, createdAt: new Date() });
+  const m = parsed.data;
+  await notifyAdmin(`New message: ${m.topic}`, `From: ${m.name} <${m.email}>
+Topic: ${m.topic}
+
+${m.message}
+
+Reply to this email to answer ${m.name}.`, m.email);
   revalidatePath("/admin", "layout");
   return { ok: content.form.successText };
 }

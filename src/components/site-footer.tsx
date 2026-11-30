@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { NewsletterForm } from "./newsletter-form";
+import { SITE } from "@/lib/site";
 
 const cols = [
   { title: "Product", links: [["Browse products", "/shop"], ["Categories", "/#categories"], ["Bundles", "/shop"]] },
@@ -19,6 +20,12 @@ export function SiteFooter() {
                 {label}
               </Link>
             ))}
+            {c.title === "Support" && (
+              <>
+                <a href={`mailto:${SITE.supportEmail}`} className="w-fit break-all text-sm text-muted transition hover:text-brand">{SITE.supportEmail}</a>
+                <a href={SITE.phoneHref} className="w-fit text-sm text-muted transition hover:text-brand">{SITE.phone}</a>
+              </>
+            )}
           </div>
         ))}
         <div className="col-span-2 flex flex-col gap-3 md:col-span-1">

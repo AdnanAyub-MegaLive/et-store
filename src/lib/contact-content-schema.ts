@@ -10,7 +10,7 @@ const link = z
   .string()
   .trim()
   .max(300)
-  .regex(/^(\/[\w\-./?=&#%]*|https:\/\/[\w\-./%?=&#:]+|mailto:[^\s<>"]+)$/, "Links must start with /, https:// or mailto:");
+  .regex(/^(\/[\w\-./?=&#%]*|https:\/\/[\w\-./%?=&#:]+|mailto:[^\s<>"]+|tel:\+?[0-9 ]{6,20})$/, "Links must start with /, https://, mailto: or tel:");
 
 export const CONTACT_ICONS = [...ABOUT_ICONS, "mail", "clock", "help", "phone", "map", "chat"] as const;
 
@@ -49,7 +49,8 @@ export const CONTACT_DEFAULTS: ContactContent = {
     successText: "Thanks! Your message is on its way. We usually reply within 1 business day.",
   },
   cards: [
-    { icon: "mail", title: "Email us", text: "", linkLabel: "support@et-store.example", linkHref: "mailto:support@et-store.example" },
+    { icon: "mail", title: "Email us", text: "", linkLabel: "adnanAYUB@Entertainmenttechnologies.com", linkHref: "mailto:adnanAYUB@Entertainmenttechnologies.com" },
+    { icon: "phone", title: "Call or WhatsApp", text: "", linkLabel: "+92 315 0089437", linkHref: "tel:+923150089437" },
     { icon: "clock", title: "Response time", text: "We reply within 1 business day.", linkLabel: "", linkHref: "" },
     { icon: "help", title: "Quick answers", text: "Most questions are answered in our", linkLabel: "Help Center", linkHref: "/help" },
   ],

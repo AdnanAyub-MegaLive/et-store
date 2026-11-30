@@ -6,8 +6,10 @@
 export const SITE = {
   name: "ET-Store",
   legalName: "ET-Store [PLACEHOLDER: registered company name]",
-  supportEmail: "support@et-store.example", // [PLACEHOLDER]
-  privacyEmail: "privacy@et-store.example", // [PLACEHOLDER]
+  supportEmail: "adnanAYUB@Entertainmenttechnologies.com",
+  phone: "+92 315 0089437",
+  phoneHref: "tel:+923150089437",
+  privacyEmail: "adnanAYUB@Entertainmenttechnologies.com",
   country: "[PLACEHOLDER: country]",
   address: "[PLACEHOLDER: business address]",
   refundDays: 14, // [PLACEHOLDER] number of days customers can request a refund
