@@ -185,7 +185,7 @@ html, body {
 }
 
 /* Storefront copy protection (see components/copy-protection.tsx). Form fields stay selectable. */
-html.no-copy body {
+html.no-text-copy body {
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;

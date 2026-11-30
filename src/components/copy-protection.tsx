@@ -11,23 +11,31 @@ const isEditable = (t: EventTarget | null) =>
  * no right-click menu, no image dragging, and copy/save/view-source/print shortcuts blocked.
  * It is a deterrent only: screenshots and browser dev tools can't be blocked by any website.
  */
+/** Text copy protection is switched OFF for now (testing). Set to true to block selecting/copying text again. */
+const BLOCK_TEXT_COPY = false;
+
+const isMedia = (t: EventTarget | null) => t instanceof Element && !!t.closest("img, video, picture, canvas");
+
 export function CopyProtection() {
   useEffect(() => {
     const block = (e: Event) => {
-      if (!isEditable(e.target)) e.preventDefault();
+      if (isEditable(e.target)) return;
+      // With text copy allowed, only images and videos stay protected.
+      if (BLOCK_TEXT_COPY || isMedia(e.target)) e.preventDefault();
     };
     const keys = (e: KeyboardEvent) => {
       const mod = e.ctrlKey || e.metaKey;
       const k = e.key.toLowerCase();
       if (e.key === "F12" || (mod && e.shiftKey && ["i", "j", "c"].includes(k))) return e.preventDefault();
       if (mod && ["u", "s", "p"].includes(k)) return e.preventDefault();
-      if (mod && ["c", "x", "a"].includes(k) && !isEditable(e.target)) e.preventDefault();
+      if (BLOCK_TEXT_COPY && mod && ["c", "x", "a"].includes(k) && !isEditable(e.target)) e.preventDefault();
     };
-    const events = ["contextmenu", "copy", "cut", "dragstart", "selectstart"] as const;
+    const events = BLOCK_TEXT_COPY ? (["contextmenu", "copy", "cut", "dragstart", "selectstart"] as const) : (["contextmenu", "dragstart"] as const);
     events.forEach((n) => document.addEventListener(n, block));
     document.addEventListener("keydown", keys);
     const root = document.documentElement;
     root.classList.add("no-copy");
+    if (BLOCK_TEXT_COPY) root.classList.add("no-text-copy");
 
     // Screenshot / screen-capture deterrent: hide product media while the page isn't in focus
     // (Snipping Tool, Win+Shift+S, Cmd+Shift+4 and recorders take focus) and after Print Screen.
@@ -68,7 +76,7 @@ export function CopyProtection() {
       document.removeEventListener("keyup", onKeyUp);
       document.removeEventListener("keydown", onKeyDownCapture, true);
       clearTimeout(timer);
-      root.classList.remove("no-copy", "media-hidden");
+      root.classList.remove("no-copy", "no-text-copy", "media-hidden");
     };
   }, []);
   return null;
