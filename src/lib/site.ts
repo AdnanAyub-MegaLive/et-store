@@ -9,7 +9,7 @@ export const SITE = {
   supportEmail: "adnanAYUB@Entertainmenttechnologies.com",
   phone: "+92 315 0089437",
   phoneHref: "tel:+923150089437",
-  whatsappHref: "https://wa.me/923150089437",
+  whatsappHref: "https://wa.me/923150089437?text=Hi%20ET-Store%2C%20I%20have%20a%20question%20about%20",
   privacyEmail: "adnanAYUB@Entertainmenttechnologies.com",
   country: "[PLACEHOLDER: country]",
   address: "[PLACEHOLDER: business address]",
