@@ -9,7 +9,7 @@ import { ContactForm } from "./contact-form";
 export const metadata: Metadata = { title: "Contact", description: "Get in touch with the ET-Store team." };
 
 function CardLink({ href, children }: { href: string; children: React.ReactNode }) {
-  const cls = "font-medium text-brand";
+  const cls = "font-medium text-brand [overflow-wrap:anywhere]";
   if (href.startsWith("/")) return <Link className={cls} href={href}>{children}</Link>;
   return <a className={cls} href={href} {...(href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{children}</a>;
 }
@@ -32,7 +32,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
                   <span className={`grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${CONTACT_COLORS[i % CONTACT_COLORS.length]} text-white shadow-md`}>
                     <Icon className="size-5" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-semibold">{card.title}</p>
                     <p className="mt-1 text-sm text-muted">
                       {card.text}
